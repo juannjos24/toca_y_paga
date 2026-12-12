@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toca y Paga</title>
+<meta name="claude:search" content="Página de presentación de Toca y Paga, una aplicación de cobro para terminales de pago libres en México con 0% de comisión por venta. Incluye una demostración interactiva de la terminal, un botón de descarga con la guía de instalación, una calculadora de ahorro en comisiones con forma de ticket, los pasos del cobro por CoDi, las ventajas y preguntas frecuentes. Landing page de ventas en verde bosque, crema y dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Plan: paleta de la app (crema, verde bosque, dorado). Un solo gesto fuerte: el 0% gigante
+     en dorado sobre verde y el ticket de papel como motivo. Lo demás, quieto. */
+  --crema: #f3ede1;
+  --crema-alta: #fbf7ee;
+  --arena: #e8dfcb;
+  --bosque: #164739;
+  --bosque-hondo: #0d3026;
+  --dorado: #e8b44e;
+  --tinta: #10281f;
+  --tenue: #5f6b5d;
+  --papel: #fffdf7;
+  --rojo: #b93a32;
+  --raya: rgba(16, 40, 31, .14);
+  --f-display: "Bricolage Grotesque", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono: "DM Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ancho: 1120px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--crema); color: var(--tinta); font-family: var(--f-body); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+img, svg { max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.02; letter-spacing: -.02em; }
+h2 { font-size: clamp(34px, 5vw, 58px); font-weight: 750; font-stretch: 85%; }
+h3 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.15; }
+p { margin: 0; }
+.wrap { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 22px; }
+.eyebrow { font-family: var(--f-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+:focus-visible { outline: 3px solid var(--dorado); outline-offset: 3px; border-radius: 6px; }
+section { padding: 88px 0; }
+.intro { display: grid; gap: 16px; max-width: 720px; margin-bottom: 44px; }
+.intro p { color: var(--tenue); font-size: 19px; max-width: 62ch; }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 24px; border-radius: 14px; border: 0; font: 700 17px var(--f-body); text-decoration: none; cursor: pointer; transition: transform .08s, box-shadow .15s; }
+.btn:active { transform: scale(.98); }
+.btn.oro { background: var(--dorado); color: var(--tinta); box-shadow: 0 10px 24px rgba(232, 180, 78, .32); }
+.btn.oro:hover { box-shadow: 0 14px 30px rgba(232, 180, 78, .45); }
+.btn.linea { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+
+/* Encabezado + hero */
+.hero { background: var(--bosque-hondo); background-image: radial-gradient(1100px 620px at 78% 18%, #1c5a48 0%, transparent 62%), linear-gradient(180deg, var(--bosque) 0%, var(--bosque-hondo) 100%); color: var(--crema-alta); padding: 0 0 84px; overflow: hidden; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; flex-wrap: wrap; }
+.marca { display: flex; align-items: center; gap: 10px; font: 700 19px var(--f-display); text-decoration: none; }
+.marca i { width: 34px; height: 34px; border-radius: 11px; background: var(--dorado); color: var(--bosque-hondo); display: grid; place-items: center; font: 900 17px var(--f-body); font-style: normal; }
+.nav nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; font-size: 15px; }
+.nav nav a { text-decoration: none; opacity: .82; }
+.nav nav a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; padding-top: 34px; }
+.hero .eyebrow { color: var(--dorado); }
+.cero { display: block; font: 800 clamp(150px, 27vw, 330px)/.8 var(--f-display); font-stretch: 75%; letter-spacing: -.06em; color: var(--dorado); margin: 14px 0 6px -.04em; }
+.hero h1 span.t { display: block; font-size: clamp(34px, 5.2vw, 64px); font-weight: 750; font-stretch: 85%; }
+.hero .lead { margin-top: 22px; font-size: 20px; max-width: 54ch; color: rgba(251, 247, 238, .86); }
+.acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+.datos { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 34px 0 0; padding: 20px 0 0; list-style: none; border-top: 1px solid rgba(251, 247, 238, .18); font-size: 15px; color: rgba(251, 247, 238, .8); }
+.datos li::before { content: "✓"; color: var(--dorado); font-weight: 700; margin-right: 8px; }
+
+/* Terminal de demostración */
+.equipo-col { display: grid; justify-items: center; gap: 14px; }
+.equipo { width: 100%; max-width: 330px; background: #08201a; border-radius: 44px; padding: 12px; box-shadow: 0 40px 80px rgba(0, 0, 0, .45), inset 0 0 0 1.5px rgba(255, 255, 255, .12); }
+.pantalla { background: linear-gradient(160deg, var(--crema-alta), var(--crema) 45%, var(--arena)); color: var(--tinta); border-radius: 33px; padding: 18px 16px 16px; height: 560px; display: flex; flex-direction: column; overflow: hidden; }
+.p-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--tenue); margin-bottom: 10px; }
+.p-top b { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--tinta); }
+.p-top b i { width: 26px; height: 26px; border-radius: 9px; background: var(--bosque); color: #fff; display: grid; place-items: center; font: 900 12px var(--f-body); font-style: normal; }
+.p-top span::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--bosque); margin-right: 6px; }
+.vista { flex: 1; display: none; flex-direction: column; min-height: 0; }
+.vista.on { display: flex; }
+.caja-monto { background: linear-gradient(135deg, var(--bosque), #2f5a43); color: #fff; border-radius: 20px; padding: 16px 16px 14px; text-align: right; box-shadow: 0 12px 26px rgba(22, 71, 57, .3); }
+.caja-monto small { display: block; text-align: left; font-size: 12px; opacity: .8; }
+.caja-monto output { display: block; font: 800 40px/1.15 var(--f-body); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.caja-monto output em { font: 600 15px var(--f-body); opacity: .75; margin-left: 4px; letter-spacing: 0; }
+.teclas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; flex: 1; }
+.teclas button { border: 1px solid #fff; background: rgba(255, 255, 255, .62); border-radius: 15px; font: 600 22px var(--f-body); color: var(--tinta); cursor: pointer; box-shadow: 0 6px 16px rgba(22, 71, 57, .08); }
+.teclas button:active { transform: scale(.96); background: #fff; }
+.teclas button.alt { font-size: 15px; color: var(--tenue); }
+.p-btn { border: 0; border-radius: 16px; min-height: 54px; font: 800 18px var(--f-body); cursor: pointer; width: 100%; }
+.p-btn.oro { background: var(--dorado); color: var(--tinta); box-shadow: 0 10px 22px rgba(232, 180, 78, .4); }
+.p-btn.oro:disabled { opacity: .35; cursor: default; box-shadow: none; }
+.p-btn.claro { background: rgba(255, 255, 255, .7); color: var(--bosque); border: 1px solid #fff; font-weight: 600; font-size: 15px; min-height: 46px; }
+.centro { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 12px; }
+.centro .m { font: 800 34px var(--f-body); letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.centro h4 { margin: 0; font: 700 22px var(--f-display); }
+.centro p { font-size: 14px; color: var(--tenue); max-width: 26ch; }
+.ondas { position: relative; width: 130px; height: 130px; display: grid; place-items: center; }
+.ondas i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--bosque); opacity: 0; animation: onda 2.1s ease-out infinite; }
+.ondas i:nth-child(2) { animation-delay: .7s; } .ondas i:nth-child(3) { animation-delay: 1.4s; }
+.ondas b { width: 62px; height: 42px; border-radius: 8px; background: var(--bosque); position: relative; }
+.ondas b::after { content: ""; position: absolute; left: 8px; top: 12px; width: 13px; height: 10px; border-radius: 3px; background: var(--dorado); }
+@keyframes onda { from { transform: scale(.45); opacity: .7; } to { transform: scale(1.1); opacity: 0; } }
+.barra { width: 80%; height: 6px; border-radius: 3px; background: rgba(22, 71, 57, .14); overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; background: #d99a22; }
+.vista.on .barra i { animation: llena 2.6s linear forwards; }
+@keyframes llena { to { width: 100%; } }
+.palomita { width: 78px; height: 78px; border-radius: 50%; background: var(--bosque); color: #fff; display: grid; place-items: center; font-size: 40px; font-weight: 800; }
+.vista.on .palomita { animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); }
+@keyframes pop { from { transform: scale(.4); } }
+.recibo { font: 400 12px/1.7 var(--f-mono); color: var(--tenue); background: rgba(255, 255, 255, .7); border-radius: 12px; padding: 8px 14px; }
+.dos { display: grid; gap: 8px; }
+.aviso-demo { font: 400 12px var(--f-mono); color: rgba(251, 247, 238, .62); text-align: center; }
+
+/* Calculadora + ticket */
+.ahorro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 56px; align-items: start; }
+.campos { display: grid; gap: 30px; }
+.campo label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-weight: 600; margin-bottom: 10px; }
+.campo label output { font: 700 28px var(--f-display); font-variant-numeric: tabular-nums; }
+.campo small { display: block; color: var(--tenue); font-size: 14px; margin-top: 8px; }
+input[type=range] { width: 100%; accent-color: var(--bosque); height: 28px; }
+.resultado { margin-top: 8px; padding-top: 26px; border-top: 1px solid var(--raya); }
+.resultado p { color: var(--tenue); }
+.resultado strong { display: block; font: 800 clamp(48px, 8vw, 88px)/.95 var(--f-display); font-stretch: 80%; letter-spacing: -.03em; color: var(--bosque); font-variant-numeric: tabular-nums; margin: 6px 0 10px; }
+.ticket { background: var(--papel); font: 400 14px/1.6 var(--f-mono); color: #23302a; padding: 30px 26px 46px; box-shadow: 0 24px 50px rgba(16, 40, 31, .16); transform: rotate(1.2deg); -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%; }
+.ticket .cab { text-align: center; margin-bottom: 14px; }
+.ticket .cab b { display: block; font: 800 20px var(--f-display); letter-spacing: 0; }
+.ticket hr { border: 0; border-top: 1.5px dashed #b9b3a2; margin: 12px 0; }
+.ticket dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-variant-numeric: tabular-nums; }
+.ticket dt { color: #5c665f; } .ticket dd { margin: 0; text-align: right; }
+.ticket .menos { color: var(--rojo); }
+.ticket .tot dt, .ticket .tot dd { font-weight: 500; font-size: 16px; color: #23302a; }
+.ticket .sello { margin-top: 14px; border: 2px solid var(--bosque); color: var(--bosque); border-radius: 8px; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px; }
+.ticket .sello b { font: 800 30px var(--f-display); }
+.ticket .pie { text-align: center; color: #7a8279; font-size: 12px; margin-top: 14px; }
+
+/* Pasos */
+.pasos-sec { background: var(--crema-alta); border-block: 1px solid var(--raya); }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: paso; }
+.pasos li { counter-increment: paso; padding: 0 26px 0 0; margin-right: 26px; border-right: 1px solid var(--raya); display: grid; gap: 10px; align-content: start; }
+.pasos li:last-child { border: 0; margin: 0; padding: 0; }
+.pasos li::before { content: counter(paso, decimal-leading-zero); font: 800 64px/1 var(--f-display); font-stretch: 75%; color: var(--dorado); -webkit-text-stroke: 1px rgba(16, 40, 31, .25); }
+.pasos p { color: var(--tenue); font-size: 16px; }
+
+/* Bondades */
+.bond { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: start; }
+.lista { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 36px; }
+.lista div { display: grid; gap: 8px; align-content: start; padding-top: 16px; border-top: 2px solid var(--bosque); }
+.lista p { color: var(--tenue); font-size: 16px; }
+.reporte { background: linear-gradient(160deg, var(--crema-alta), var(--arena)); border: 1px solid #fff; border-radius: 28px; padding: 22px; box-shadow: 0 24px 50px rgba(16, 40, 31, .12); display: grid; gap: 14px; position: sticky; top: 24px; }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(22, 71, 57, .08); border-radius: 12px; padding: 4px; font-size: 13px; font-weight: 600; text-align: center; color: var(--tenue); }
+.seg span { padding: 7px 0; border-radius: 9px; }
+.seg span.on { background: #fff; color: var(--tinta); }
+.reporte .gran { font: 800 44px/1 var(--f-body); letter-spacing: -1.5px; font-variant-numeric: tabular-nums; }
+.reporte .sub { font-size: 13px; color: var(--tenue); }
+.fichas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.fichas div { background: rgba(255, 255, 255, .75); border-radius: 14px; padding: 10px 12px; font-size: 12px; color: var(--tenue); }
+.fichas b { display: block; font-size: 17px; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.grafica { background: rgba(255, 255, 255, .75); border-radius: 16px; padding: 14px 14px 10px; }
+.barras { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; align-items: end; height: 130px; border-bottom: 1px solid var(--raya); background: linear-gradient(var(--raya), var(--raya)) 0 50% / 100% 1px no-repeat; }
+.barras i { background: var(--bosque); border-radius: 5px 5px 0 0; }
+.dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; font-size: 11px; color: var(--tenue); margin-top: 6px; }
+.nota-ej { font: 400 12px var(--f-mono); color: var(--tenue); text-align: center; }
+
+/* Terminales libres */
+.libres { background: var(--bosque); color: var(--crema-alta); }
+.libres .intro p { color: rgba(251, 247, 238, .82); }
+.libres .eyebrow { color: var(--dorado); }
+.tabla-wrap { overflow-x: auto; }
+table { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 16px; }
+th, td { text-align: left; padding: 18px 18px 18px 0; border-bottom: 1px solid rgba(251, 247, 238, .18); vertical-align: top; }
+thead th { font: 500 13px var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: rgba(251, 247, 238, .65); }
+tbody th { font-weight: 600; width: 24%; }
+td:nth-child(2) { color: rgba(251, 247, 238, .7); width: 34%; }
+td:last-child { color: #fff; font-weight: 600; }
+td:last-child b { color: var(--dorado); font: 800 30px/1 var(--f-display); }
+
+/* Instalación */
+.inst-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: start; }
+.descarga { display: grid; gap: 6px; justify-items: start; background: var(--bosque); color: var(--crema-alta); text-decoration: none; border-radius: 26px; padding: 34px 32px; box-shadow: 0 24px 50px rgba(16, 40, 31, .22); transition: transform .1s, box-shadow .15s; }
+.descarga:hover { transform: translateY(-2px); box-shadow: 0 30px 60px rgba(16, 40, 31, .3); }
+.descarga .eyebrow { color: var(--dorado); }
+.descarga b { font: 800 clamp(34px, 5vw, 54px)/1 var(--f-display); font-stretch: 80%; letter-spacing: -.02em; }
+.descarga span.ir { margin-top: 16px; background: var(--dorado); color: var(--tinta); font-weight: 700; border-radius: 14px; padding: 14px 22px; }
+.descarga small { font: 400 13px var(--f-mono); opacity: .7; margin-top: 10px; }
+.inst-nota { color: var(--tenue); font-size: 15px; margin-top: 18px; }
+.inst { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: i; }
+.inst li { counter-increment: i; display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 4px 0; padding: 20px 0; border-top: 1px solid var(--raya); }
+.inst li:last-child { border-bottom: 1px solid var(--raya); }
+.inst li::before { content: counter(i); grid-row: span 2; font: 800 34px/1 var(--f-display); color: var(--bosque); }
+.inst p { color: var(--tenue); font-size: 16px; grid-column: 2; }
+.inst code { font: 500 14px var(--f-mono); background: rgba(22, 71, 57, .1); border-radius: 6px; padding: 2px 7px; color: var(--tinta); }
+
+/* Preguntas */
+.preg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 56px; }
+.preg div { display: grid; gap: 8px; align-content: start; }
+.preg p { color: var(--tenue); max-width: 60ch; }
+
+/* Cierre */
+.cierre { background: var(--dorado); color: var(--tinta); padding: 76px 0; }
+.cierre-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 40px; align-items: center; }
+.cierre h2 { font-size: clamp(38px, 6vw, 72px); }
+.cierre p { margin-top: 16px; font-size: 19px; max-width: 50ch; }
+.contacto { background: var(--tinta); color: var(--crema-alta); border-radius: 22px; padding: 26px; display: grid; gap: 14px; }
+.contacto dl { margin: 0; display: grid; gap: 12px; }
+.contacto dt { font: 400 12px var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dorado); }
+.contacto dd { margin: 0; font-size: 19px; font-weight: 600; }
+footer { background: var(--bosque-hondo); color: rgba(251, 247, 238, .65); font-size: 13px; padding: 26px 0; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+@media (max-width: 900px) {
+  section { padding: 64px 0; }
+  .hero-grid, .ahorro-grid, .bond, .cierre-grid, .inst-grid { grid-template-columns: minmax(0, 1fr); }
+  .pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 0; }
+  .pasos li:nth-child(2) { border: 0; margin: 0; padding: 0; }
+  .reporte { position: static; }
+  .ticket { max-width: 420px; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .nav nav a:not(.btn) { display: none; }
+  .lista, .preg, .pasos { grid-template-columns: minmax(0, 1fr); }
+  .pasos li { border: 0; margin: 0; padding: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ondas i, .vista.on .palomita { animation: none; }
+  .ondas i:first-child { opacity: .4; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <a class="marca" href="#inicio"><i>T</i>Toca y Paga</a>
+      <nav aria-label="Secciones">
+        <a href="#ahorro">Tu ahorro</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#terminales">Terminales libres</a>
+        <a href="#instalar">Instalar</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn oro" href="#contacto" style="min-height:42px;padding:0 18px;font-size:15px">Quiero mi terminal</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid" id="inicio">
+      <div>
+        <p class="eyebrow">Las primeras terminales de cobro libres de México</p>
+        <h1>
+          <span class="cero">0%</span>
+          <span class="t">de comisión en cada venta.</span>
+        </h1>
+        <p class="lead">Toca y Paga es la aplicación de cobro para terminales libres. Tu cliente toca con su tarjeta, aprueba el pago en la app de su banco y tú te quedas con el total de la venta.</p>
+        <div class="acciones">
+          <a class="btn oro" href="#ahorro">Calcula cuánto te ahorras</a>
+          <a class="btn linea" href="#como-funciona">Ver cómo funciona</a>
+        </div>
+        <ul class="datos">
+          <li>Sin comisión por venta</li>
+          <li>Pago confirmado en segundos</li>
+          <li>Tarjeta, celular o sticker NFC</li>
+        </ul>
+      </div>
+
+      <div class="equipo-col">
+        <div class="equipo" aria-label="Demostración de la terminal Toca y Paga">
+          <div class="pantalla">
+            <div class="p-top"><b><i>T</i>Toca y Paga</b><span>caja-1</span></div>
+
+            <div class="vista on" id="v-monto">
+              <div class="caja-monto"><small>Monto a cobrar</small><output id="monto">$185.00<em>MXN</em></output></div>
+              <div class="teclas" id="teclas">
+                <button type="button">1</button><button type="button">2</button><button type="button">3</button>
+                <button type="button">4</button><button type="button">5</button><button type="button">6</button>
+                <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+                <button type="button" class="alt" data-k="C">Borrar</button><button type="button">0</button><button type="button" class="alt" data-k="00">00</button>
+              </div>
+              <button type="button" class="p-btn oro" id="cobrar">Cobrar</button>
+            </div>
+
+            <div class="vista" id="v-toca">
+              <div class="centro">
+                <div class="m" data-m></div>
+                <div class="ondas"><i></i><i></i><i></i><b></b></div>
+                <h4>Acerca tu tarjeta</h4>
+                <p>Mantén la tarjeta sobre la parte trasera de la terminal.</p>
+              </div>
+              <button type="button" class="p-btn oro" id="tocar">Simular el toque</button>
+            </div>
+
+            <div class="vista" id="v-espera">
+              <div class="centro">
+                <div class="m" data-m></div>
+                <h4>Revisa tu celular</h4>
+                <p>Te llegó una notificación de tu banco. Apruébala para pagar.</p>
+                <div class="barra"><i></i></div>
+              </div>
+            </div>
+
+            <div class="vista" id="v-ok">
+              <div class="centro">
+                <div class="palomita">✓</div>
+                <h4>Pagado</h4>
+                <div class="m" data-m></div>
+                <div class="recibo">Clave de rastreo<br><span id="rastreo"></span><br>Comisión: $0.00</div>
+              </div>
+              <div class="dos">
+                <button type="button" class="p-btn claro" disabled>Imprimir ticket</button>
+                <button type="button" class="p-btn oro" id="nueva">Nueva venta</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="aviso-demo">Demostración: pruébala, no se cobra nada.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="ahorro">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Tu ahorro</p>
+      <h2>¿Cuánto te cuesta hoy cobrar con tarjeta?</h2>
+      <p>Una terminal tradicional se queda con un porcentaje de cada venta, más el IVA de esa comisión. Mueve los controles con tus números.</p>
+    </div>
+    <div class="ahorro-grid">
+      <form class="campos" id="calc">
+        <div class="campo">
+          <label for="ventas">Ventas con tarjeta al mes <output id="o-ventas" for="ventas"></output></label>
+          <input type="range" id="ventas" min="10000" max="500000" step="5000" value="80000">
+        </div>
+        <div class="campo">
+          <label for="tasa">Comisión de tu terminal actual <output id="o-tasa" for="tasa"></output></label>
+          <input type="range" id="tasa" min="1" max="5" step="0.1" value="3.5">
+          <small>Revisa tu estado de cuenta o tu contrato. A la comisión se le suma 16% de IVA.</small>
+        </div>
+        <div class="resultado">
+          <p>Con Toca y Paga te quedas al año con</p>
+          <strong id="o-anual"></strong>
+          <p>que hoy se van en comisiones.</p>
+        </div>
+      </form>
+
+      <div class="ticket" aria-live="polite">
+        <div class="cab"><b>TU TERMINAL ACTUAL</b>corte de un mes</div>
+        <dl>
+          <dt>Ventas con tarjeta</dt><dd id="t-ventas"></dd>
+          <dt id="t-tasa-l">Comisión</dt><dd class="menos" id="t-com"></dd>
+          <dt>IVA de la comisión</dt><dd class="menos" id="t-iva"></dd>
+        </dl>
+        <hr>
+        <dl class="tot"><dt>Te descuentan</dt><dd class="menos" id="t-desc"></dd></dl>
+        <dl><dt>Recibes</dt><dd id="t-neto"></dd></dl>
+        <hr>
+        <div class="cab" style="margin:0 0 8px"><b>CON TOCA Y PAGA</b></div>
+        <dl><dt>Ventas con tarjeta</dt><dd id="t-ventas2"></dd></dl>
+        <div class="sello"><span>Comisión por venta</span><b>$0.00</b></div>
+        <dl style="margin-top:10px" class="tot"><dt>Recibes</dt><dd id="t-neto2"></dd></dl>
+        <p class="pie">Cálculo de ejemplo con los datos que elegiste.<br>*** GRACIAS POR SU COMPRA ***</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pasos-sec" id="como-funciona">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Cómo funciona</p>
+      <h2>Un toque y una aprobación.</h2>
+      <p>El cobro viaja por CoDi, la plataforma de cobros digitales del Banco de México. La tarjeta solo identifica a tu cliente: la venta no pasa por las redes de tarjetas, y por eso no hay comisión.</p>
+    </div>
+    <ol class="pasos">
+      <li><h3>Teclea el monto</h3><p>En la terminal, igual que en cualquier caja.</p></li>
+      <li><h3>Tu cliente toca</h3><p>Con su tarjeta de banco, su celular o un sticker NFC. Sin QR, sin cámara y sin teclear nada.</p></li>
+      <li><h3>Aprueba en su banco</h3><p>Le llega una notificación a la app de su banco y la aprueba como cualquier pago.</p></li>
+      <li><h3>Pagado</h3><p>La terminal muestra el pago con su clave de rastreo e imprime el ticket.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="bondades">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Lo que incluye</p>
+      <h2>Una caja completa, no solo un cobro.</h2>
+    </div>
+    <div class="bond">
+      <div class="lista">
+        <div><h3>Sin registro previo</h3><p>La primera vez, la terminal pide el celular de tu cliente. Cuando aprueba ese pago, su tarjeta queda ligada: después solo toca y aprueba.</p></div>
+        <div><h3>También sin tarjeta</h3><p>Si no la trae, paga dando su número de celular. El cobro le llega igual a la app de su banco.</p></div>
+        <div><h3>Reporte de ingresos</h3><p>Ventas de hoy, 7, 30 y 90 días, ticket promedio y cobros no aprobados. Se imprime desde la misma terminal.</p></div>
+        <div><h3>Ticket impreso</h3><p>Cada venta pagada sale con monto, fecha y clave de rastreo para tu cliente y para tu corte.</p></div>
+        <div><h3>Datos protegidos</h3><p>El número de la tarjeta nunca se envía ni se guarda. Los celulares de tus clientes se guardan cifrados.</p></div>
+        <div><h3>Cada caja con su llave</h3><p>Si pierdes o te roban una terminal, se da de baja esa llave y deja de funcionar al instante. Las demás siguen cobrando.</p></div>
+        <div><h3>Ayuda para tu cliente</h3><p>Si aún no activa CoDi, la terminal le pasa la guía a su celular con un toque. Se activa una vez y es gratis.</p></div>
+        <div><h3>Varias cajas</h3><p>Suma las terminales que necesites. Cada una ve y cancela solo sus propios cobros.</p></div>
+      </div>
+
+      <div class="reporte" aria-label="Ejemplo del reporte de ingresos">
+        <div class="seg"><span>Hoy</span><span class="on">7 días</span><span>30 días</span><span>90 días</span></div>
+        <div>
+          <div class="sub">Ingresos · últimos 7 días</div>
+          <div class="gran">$6,609.00</div>
+          <div class="sub"><b>▲ 14%</b> contra los 7 días anteriores</div>
+        </div>
+        <div class="fichas">
+          <div>Cobros pagados<b>48</b></div>
+          <div>Ticket promedio<b>$137.69</b></div>
+          <div>No aprobados<b>4</b></div>
+        </div>
+        <div class="grafica">
+          <div class="barras" role="img" aria-label="Ingresos por día: miércoles 280, jueves 1,310, viernes 1,340, sábado 750, domingo 160, lunes 1,340 y martes 1,429 pesos">
+            <i style="height:18.7%"></i><i style="height:87.3%"></i><i style="height:89.3%"></i><i style="height:50%"></i><i style="height:10.7%"></i><i style="height:89.3%"></i><i style="height:95.3%"></i>
+          </div>
+          <div class="dias"><span>mié</span><span>jue</span><span>vie</span><span>sáb</span><span>dom</span><span>lun</span><span>mar</span></div>
+        </div>
+        <p class="nota-ej">Pantalla del reporte con datos de ejemplo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="libres" id="terminales">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Terminales libres</p>
+      <h2>La terminal es tuya. La venta también.</h2>
+      <p>Una terminal libre es un equipo Android con lector NFC e impresora que no viene amarrado a un banco ni a un agregador de pagos. Le instalamos Toca y Paga y queda lista para cobrar.</p>
+    </div>
+    <div class="tabla-wrap">
+      <table>
+        <thead><tr><th scope="col"></th><th scope="col">Terminal tradicional</th><th scope="col">Terminal libre con Toca y Paga</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Comisión por venta</th><td>Un porcentaje de cada cobro, más IVA</td><td><b>0%</b></td></tr>
+          <tr><th scope="row">Cómo paga tu cliente</th><td>Inserta o acerca su tarjeta y la venta pasa por la red de tarjetas</td><td>Acerca su tarjeta y aprueba el cobro CoDi en la app de su banco</td></tr>
+          <tr><th scope="row">Confirmación</th><td>Voucher de la operación</td><td>Pagado en pantalla en segundos, con clave de rastreo</td></tr>
+          <tr><th scope="row">El equipo</th><td>Ligado al proveedor que te lo dio</td><td>Libre: no depende de un banco ni de un agregador</td></tr>
+          <tr><th scope="row">Si pierdes el equipo</th><td>Trámite con el proveedor</td><td>Se revoca su llave y deja de cobrar al instante</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="pasos-sec" id="instalar">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Instalación</p>
+      <h2>Lista para cobrar en cinco minutos.</h2>
+      <p>Abre esta página desde la terminal Android, descarga la app y pega la llave de acceso que te entregamos.</p>
+    </div>
+    <div class="inst-grid">
+      <div>
+        <a class="descarga" href="https://44-212-42-74.sslip.io/instalar.html" rel="noopener">
+          <span class="eyebrow">Para terminales Android</span>
+          <b>Descargar la app</b>
+          <span class="ir">Ir a la descarga y la guía ↓</span>
+          <small>Versión 1.3 · 33 KB · requiere NFC</small>
+        </a>
+        <p class="inst-nota">Cada terminal usa su propia llave. Si pierdes el equipo, la damos de baja y te entregamos otra.</p>
+      </div>
+      <ol class="inst">
+        <li><h3>Descarga e instala</h3><p>Abre el archivo descargado y permite que el navegador instale la app cuando Android lo pregunte.</p></li>
+        <li><h3>Enciende el NFC</h3><p>En los ajustes de Android. Sin NFC la terminal no lee tarjetas.</p></li>
+        <li><h3>Pega tu llave de acceso</h3><p>En la app, entra a Configuración (el engrane ⚙) y pega completa la llave que empieza con <code>typ_t_</code>. Toca Guardar.</p></li>
+        <li><h3>Haz un cobro de prueba</h3><p>Toca “Cobrar $1.00 de prueba” y págalo con tu tarjeta. Si llega a Pagado, la terminal está lista.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Preguntas</p>
+      <h2>Lo que nos preguntan primero.</h2>
+    </div>
+    <div class="preg">
+      <div><h3>¿Por qué no hay comisión?</h3><p>Porque el pago se hace con CoDi, que funciona sobre el sistema de transferencias del Banco de México y no cobra comisión por operación. La tarjeta solo sirve para saber a quién mandarle el cobro.</p></div>
+      <div><h3>¿Qué necesita mi cliente?</h3><p>Una cuenta en un banco mexicano con CoDi activo en la app de su banco. Si no lo tiene activo, la terminal le entrega la guía para hacerlo en un par de minutos.</p></div>
+      <div><h3>¿Es un pago con tarjeta de crédito?</h3><p>No. El dinero sale de la cuenta de tu cliente como una transferencia que él aprueba. No hay cargos a crédito ni meses sin intereses.</p></div>
+      <div><h3>¿Con qué puede tocar?</h3><p>Con su tarjeta de banco sin contacto, con su celular o con un sticker NFC. Si no trae ninguno, paga con su número de celular.</p></div>
+      <div><h3>¿Cómo sé que ya me pagaron?</h3><p>La terminal cambia a Pagado en cuanto el banco confirma, y muestra la clave de rastreo de la operación. Sin esa confirmación, la venta no se marca como pagada.</p></div>
+      <div><h3>¿Se guardan los datos de la tarjeta?</h3><p>No. El número se convierte en una huella irreversible dentro de la terminal y se descarta. Solo se conservan los últimos 4 dígitos y la marca.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cierre" id="contacto">
+  <div class="wrap cierre-grid">
+    <div>
+      <h2>Deja de regalar un pedazo de cada venta.</h2>
+      <p>Pide una demostración en tu negocio: llevamos la terminal, haces un cobro real y ves el dinero confirmado en la pantalla.</p>
+    </div>
+    <div class="contacto">
+      <dl>
+        <div><dt>WhatsApp</dt><dd>Por definir</dd></div>
+        <div><dt>Correo</dt><dd>Por definir</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Toca y Paga · Terminales de cobro libres · México</span>
+    <span>CoDi es una plataforma del Banco de México. Toca y Paga nunca pide contraseñas ni códigos de tu banco.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var mxn = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* Demostración de la terminal */
+  var centavos = 18500, espera = null;
+  function ver(id) {
+    document.querySelectorAll('.vista').forEach(function (v) { v.classList.toggle('on', v.id === id); });
+    document.querySelectorAll('[data-m]').forEach(function (m) { m.textContent = mxn.format(centavos / 100); });
+  }
+  function pintar() {
+    $('monto').innerHTML = mxn.format(centavos / 100) + '<em>MXN</em>';
+    $('cobrar').disabled = centavos === 0;
+  }
+  $('teclas').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.dataset.k || b.textContent;
+    if (k === 'C') centavos = 0;
+    else if (k === '00') centavos = centavos * 100;
+    else centavos = centavos * 10 + Number(k);
+    if (centavos > 9999999) centavos = Math.floor(centavos / (k === '00' ? 100 : 10));
+    pintar();
+  });
+  $('cobrar').addEventListener('click', function () { ver('v-toca'); });
+  $('tocar').addEventListener('click', function () {
+    ver('v-espera');
+    clearTimeout(espera);
+    espera = setTimeout(function () {
+      var n = ''; for (var i = 0; i < 14; i++) n += Math.floor(Math.random() * 10);
+      $('rastreo').textContent = 'TYP' + n;
+      ver('v-ok');
+    }, 2700);
+  });
+  $('nueva').addEventListener('click', function () { centavos = 0; pintar(); ver('v-monto'); });
+  pintar();
+
+  /* Calculadora de comisiones */
+  function calcular() {
+    var ventas = Number($('ventas').value), tasa = Number($('tasa').value);
+    var com = ventas * tasa / 100, iva = com * 0.16, desc = com + iva;
+    $('o-ventas').textContent = mxn.format(ventas).replace('.00', '');
+    $('o-tasa').textContent = tasa.toFixed(1) + '%';
+    $('o-anual').textContent = mxn.format(Math.round(desc * 12)).replace('.00', '');
+    $('t-ventas').textContent = $('t-ventas2').textContent = $('t-neto2').textContent = mxn.format(ventas);
+    $('t-tasa-l').textContent = 'Comisión ' + tasa.toFixed(1) + '%';
+    $('t-com').textContent = '-' + mxn.format(com);
+    $('t-iva').textContent = '-' + mxn.format(iva);
+    $('t-desc').textContent = '-' + mxn.format(desc);
+    $('t-neto').textContent = mxn.format(ventas - desc);
+  }
+  $('calc').addEventListener('input', calcular);
+  $('calc').addEventListener('submit', function (e) { e.preventDefault(); });
+  calcular();
+})();
+</script>
+</body>
+</html>
